@@ -48,6 +48,17 @@ local UI_TEXT = {
   sub_min_bec  = { en = "min %.1fV", tw = "最低 %.1fV", cn = "最低 %.1fV" },
   sub_max_t    = { en = "max %.0f°C", tw = "最高 %.0f°C", cn = "最高 %.0f°C" },
 
+  -- Simple/MK3 dashboard section and row labels
+  simple_flight   = { en = "FLIGHT",     tw = "飛行",       cn = "飞行" },
+  simple_power    = { en = "POWER",      tw = "電流 / 功率", cn = "电流 / 功率" },
+  simple_hspd     = { en = "HSPD RPM",   tw = "主旋翼轉速", cn = "主旋翼转速" },
+  simple_hspd_max = { en = "HSPD Max",   tw = "主旋翼最高", cn = "主旋翼最高" },
+  simple_tspd     = { en = "TSPD RPM",   tw = "尾旋翼轉速", cn = "尾旋翼转速" },
+  simple_tspd_max = { en = "TSPD Max",   tw = "尾旋翼最高", cn = "尾旋翼最高" },
+  simple_mcu_t    = { en = "MCU Temp",   tw = "飛控溫度",   cn = "飞控温度" },
+  simple_amps_max = { en = "Amps Max",   tw = "最高電流",   cn = "最高电流" },
+  simple_peak_w   = { en = "Peak Watts", tw = "最高功率",   cn = "最高功率" },
+
   -- Nitro / Turbine modules
   engine_temp  = { en = "ENGINE TEMP", tw = "發動機溫度", cn = "发动机温度" },
   rx_pack_title= { en = "RX PACK", tw = "接收電池", cn = "接收电池" },

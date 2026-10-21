@@ -9,6 +9,9 @@
 ### Standard UI (預設標準介面)
 ![Standard UI](doc_images/Standard%20UI.jpg?v=1.0.8)
 
+### Simple UI (簡易極簡介面)
+![Simple UI](doc_images/Simple%20UI.png?v=1.10.0)
+
 ### Clean UI (半透背景模式)
 ![Clean UI](doc_images/Clean%20UI.jpg?v=1.0.8)
 
@@ -61,7 +64,7 @@
 *   **主旋翼轉速監控 (Headspeed)**：即時顯示目前轉速 (RPM)，並記錄飛行過程中的最高 (max) 與最低 (min) 轉速。
 *   **定速狀態指示 (Governor)**：提供醒目直覺的定速開啟/關閉 (ON/OFF) 狀態圖示。
 *   **特技模式通道對映(Banks)**：根據您設定的遙控器開關或通道，動態顯示當前使用的 FBL 停懸段數 (Bank)。
-*   **多套儀表板主題配色**：內建 12 種高對比主題 (Red, Orange, Yellow, Green, Blue, Cyan, Violet, Black, TRN 全透明, Pink, LCD 高反差, F-type)，可依個人喜好自由切換，支援透明背景與磨砂顯示**：
+*   **多套儀表板主題配色**：內建 24 種高對比主題，標準版與 Simple 獨立版面皆依序提供 Red、Orange、Yellow、Green、Blue、Cyan、Violet、Black、Gray、TRN、Pink、LCD，可依個人喜好自由切換。
 *   **搖桿光圈控制**：搖桿 RGB 光圈控制，支援 9 種顏色與關閉選項。
 *   **動態模型圖片**：自動讀取位於 `/IMAGES` 或 `/WIDGETS/RBCT/modelImage/` 的模型圖片。若無圖片則自動載入預設圖。
 *   **飛行計時器整合**：於儀表板顯眼處同步顯示所選的遙控器計時器。
@@ -85,7 +88,8 @@
 
 ## 📝 版本更新歷程 (Release Notes)
 
-### v1.0.903 (目前最新版)
+### v1.10.0 (目前最新版)
+* **功能新增**：新增 Simple 獨立主題版面與完整多色 skin（Red、Orange、Yellow、Green、Blue、Cyan、Violet、Black、Gray、TRN、Pink、LCD），重新配置模型圖片、飛行時間、飛行總計、已消耗量與飛行／電源極值；所有遙測、計次、日誌、警報及彈窗機制維持不變。
 * **曲線與斷電檢視修復**：HEADSPEED & POWER CHART 與飛行日誌改由保存的曲線資料計算 RPM、主電池與 BEC 的動態刻度；飛後拔機子電池仍能顯示峰值、G 力與 BEC 曲線，不再因即時遙測歸零而顯示 `0 RPM` 或固定 9V BEC 軸。
 * **高壓相容性**：主電池與 BEC 軸依每趟有效最高／最低採樣值自動縮放，支援微型機至高壓機型與 6V／8V／12V／更高 BEC，不再使用固定 13V、26V、55V 或 9V 上限。
 * **電池歸屬與斷電資料保護**：`Set Active Battery` 現在會成為實際飛行記錄來源；解鎖後鎖定本趟電池，避免飛行中誤切換。若未上鎖直接斷電，則以飛行中的有效摘要快照結算日誌與 Fleet，避免極值被 0 覆蓋。
@@ -107,7 +111,6 @@
 * **防護升級**：**縮放比例安全下限防呆** - 加入 `math.max(1, ...)` 保護，防止極大解析度圖片引發 scale 為 0 導致的繪圖破框。
 
 ### v1.0.9
-* **功能新增**：**F-type 專屬儀表主題** - 新增深藍灰航空儀表版面與獨立模組。
 * **錯誤修復**：**三機型模型縮圖與全 UI 響應式修復** 模型圖片依實體卡片像素等比縮放與雙向置中；完整支援 TX16S MK3 (800x480)、TX16S MKII (480x272) 與 TX15 MAX (480x320)，並修正 480px 螢幕誤用大型字型的問題。
 * **功能新增**：**機隊電池專屬檔案與快捷管理儀表板 (Battery Profile & Manager)** - 點擊機隊電池總表 (Tab 2) 的任意電池行 (BAT 1 ~ BAT 6)，即可秒開專屬的【BAT X 電池資訊】卡片視窗！
   * **4 大歷史極值指標卡**：精確呈現該電池的今日/總計循環次數、歷史最低電壓、電變最高溫 (MAX TMP)、單次消耗電量 (mAh) 與平均時長 (AVG DUR)，採標準字型置中排版，永不爆框。
@@ -207,7 +210,7 @@
 *   **Rotor Headspeed Monitoring**: Displays live RPM and records maximum (max) and minimum (min) headspeed throughout the flight.
 *   **Governor Status Indicator**: Provides prominent and intuitive Governor ON/OFF status icons.
 *   **Flight Mode / Bank Channel Mapping**: Dynamically displays the active FBL bank / profile based on your configured radio switch or channel.
-*   **Multiple Dashboard Color Themes**: Built-in 12 high-contrast color themes (Red, Orange, Yellow, Green, Blue, Cyan, Violet, Black, TRN full transparency, Pink, LCD high contrast, F-type), freely switchable with support for transparent background and frosted glass effects.
+*   **Multiple Dashboard Color Themes**: 24 built-in themes. Both the standard and independent Simple layouts provide Red, Orange, Yellow, Green, Blue, Cyan, Violet, Black, Gray, TRN, Pink, and LCD in the same order.
 *   **Gimbal Stick LED Control**: Gimbal RGB LED ring control with 9 colors and OFF mode.
 *   **Dynamic Craft Model Pictures**: Automatically loads model pictures from `/IMAGES/` or `/WIDGETS/RBCT/modelImage/`. Loads a default image if no matching image is found.
 *   **Flight Timer Integration**: Prominently displays the selected radio timer on the dashboard.
@@ -231,7 +234,7 @@ To customize the helicopter picture on the dashboard:
 
 ## 📝 Release Notes & Version History
 
-### v1.0.903 (Current Release)
+### v1.10.0 (Current Release)
 * **Chart and Post-Power-Off Viewing Fix**: HEADSPEED & POWER CHART and Logbook now derive RPM, pack-voltage and BEC scales from saved flight samples. After aircraft power is removed, peak values, G-force and the BEC curve remain available instead of falling back to `0 RPM` or a fixed 9V BEC axis.
 * **High-Voltage Compatibility**: Pack and BEC axes scale from each flight's valid measured minimum and maximum, supporting micro to high-voltage models and 6V/8V/12V-or-higher BEC systems without fixed 13V, 26V, 55V or 9V limits.
 * **Battery Assignment and Power-Cut Data Protection**: `Set Active Battery` now selects the actual flight-log source and locks that pack once armed. If aircraft power is removed before disarming, the last valid in-flight summary finalizes Logbook and Fleet data instead of allowing zeroed telemetry to overwrite extrema.
@@ -255,7 +258,6 @@ To customize the helicopter picture on the dashboard:
 * **Safety Upgrade**: **Scaling Ratio Lower Bound Guard** - Added `math.max(1, ...)` guard to prevent ultra-large images from calculating a scale of 0.
 
 ### v1.0.9
-* **New Feature**: **F-type Dedicated Instrument Theme** - Added a slate-blue aviation dashboard layout and independent module.
 * **Bug Fix**: **Three-Radio Model Thumbnail & Full-UI Responsive Fix** - Model pictures are scaled proportionally to physical card pixels and 2D centered; fully supports TX16S MK3 (800x480), TX16S MKII (480x272), and TX15 MAX (480x320), and fixes the issue where 480px screens mistakenly used oversized fonts.
 * **New Feature**: **Dedicated Battery Profile & Quick Manager Modal (Battery Profile & Manager)** - Tap any battery row (BAT 1 ~ BAT 6) in the Battery Fleet Manager table (Tab 2) to instantly open the dedicated [BAT X Info] card modal!
   * **4 Historical Metric Cards**: Accurately displays Today/Total cycle counts, lowest historical voltage, max ESC temperature (MAX TMP), single-flight consumed capacity (mAh), and average duration (AVG DUR), formatted with centered standard fonts that never overflow.

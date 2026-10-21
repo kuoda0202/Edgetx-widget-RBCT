@@ -3,7 +3,7 @@
 -- Model picture order: Rotorflight Craft Name (/modelImage or /IMAGES),
 -- EdgeTX model name (/modelImage or /IMAGES), Model Setup bitmap, then default.png.
 local NAME = "RBCT"
-local VERSION = "v1.0.903"
+local VERSION = "v1.10.0"
 
 -- Keep this list byte-for-byte compatible with standard telemetry. The order is
 -- deliberately arranged to ensure standard telemetry setup works here.
@@ -16,7 +16,7 @@ local CRAFT_SENSOR_NAMES = { "Craft", "craft", "Name", "name", "Model", "model" 
 local BANK_SENSOR_NAMES = { "PID#", "PID", "Pid#", "Bank", "FM" }
 local cached_craft_id = nil
 local cached_bank_id = nil
-local heli_pic, loaded_model_key, heli_scale, heli_draw_x, heli_draw_y
+local heli_pic, loaded_model_key, heli_scale, heli_draw_x, heli_draw_y, heli_draw_w, heli_draw_h
 local led_cache = { enabled = nil, color = nil }
 
 local CENTER = rawget(_G, "CENTER") or rawget(_G, "CENTERED") or _G.CENTER or _G.CENTERED or 2
@@ -57,7 +57,7 @@ local is_cn = (lang == "cn")
 local is_zh = (is_tw or is_cn)
 
 local options_tw = {
-  { "UI 主題", CHOICE, 5, { "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Black", "TRN", "Pink", "LCD", "F-type" } },
+  { "UI 主題", CHOICE, 5, { "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Black", "Gray", "TRN", "Pink", "LCD", "Simple-Red", "Simple-Orange", "Simple-Yellow", "Simple-Green", "Simple-Blue", "Simple-Cyan", "Simple-Violet", "Simple-Black", "Simple-Gray", "Simple-TRN", "Simple-Pink", "Simple-LCD" } },
   { "背景 (BG)", BOOL, 0 },
   { "搖桿燈開關", BOOL, 0 },
   { "搖桿燈顏色", CHOICE, 5, { "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Pink", "Rainbow" } },
@@ -81,11 +81,11 @@ local options_tw = {
   { "UI 語言", CHOICE, 1, { "自動 (Auto)", "英文 (English)" } },
   { "光感進入值", VALUE, 850, 0, 1024 },
   { "光感退出值", VALUE, 750, 0, 1024 },
-  { "光感強光主題", CHOICE, 1, { "LCD", "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Black", "TRN", "Pink", "F-type" } },
+  { "光感強光主題", CHOICE, 12, { "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Black", "Gray", "TRN", "Pink", "LCD", "Simple-Red", "Simple-Orange", "Simple-Yellow", "Simple-Green", "Simple-Blue", "Simple-Cyan", "Simple-Violet", "Simple-Black", "Simple-Gray", "Simple-TRN", "Simple-Pink", "Simple-LCD" } },
 }
 
 local options_cn = {
-  { "UI 主题", CHOICE, 5, { "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Black", "TRN", "Pink", "LCD", "F-type" } },
+  { "UI 主题", CHOICE, 5, { "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Black", "Gray", "TRN", "Pink", "LCD", "Simple-Red", "Simple-Orange", "Simple-Yellow", "Simple-Green", "Simple-Blue", "Simple-Cyan", "Simple-Violet", "Simple-Black", "Simple-Gray", "Simple-TRN", "Simple-Pink", "Simple-LCD" } },
   { "背景 (BG)", BOOL, 0 },
   { "摇杆灯开关", BOOL, 0 },
   { "摇杆灯颜色", CHOICE, 5, { "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Pink", "Rainbow" } },
@@ -109,11 +109,11 @@ local options_cn = {
   { "UI 语言", CHOICE, 1, { "自动 (Auto)", "英文 (English)" } },
   { "光感进入值", VALUE, 850, 0, 1024 },
   { "光感退出值", VALUE, 750, 0, 1024 },
-  { "光感强光主题", CHOICE, 1, { "LCD", "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Black", "TRN", "Pink", "F-type" } },
+  { "光感强光主题", CHOICE, 12, { "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Black", "Gray", "TRN", "Pink", "LCD", "Simple-Red", "Simple-Orange", "Simple-Yellow", "Simple-Green", "Simple-Blue", "Simple-Cyan", "Simple-Violet", "Simple-Black", "Simple-Gray", "Simple-TRN", "Simple-Pink", "Simple-LCD" } },
 }
 
 local options_en = {
-  { "Theme", CHOICE, 5, { "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Black", "TRN", "Pink", "LCD", "F-type" } },
+  { "Theme", CHOICE, 5, { "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Black", "Gray", "TRN", "Pink", "LCD", "Simple-Red", "Simple-Orange", "Simple-Yellow", "Simple-Green", "Simple-Blue", "Simple-Cyan", "Simple-Violet", "Simple-Black", "Simple-Gray", "Simple-TRN", "Simple-Pink", "Simple-LCD" } },
   { "Transp BG", BOOL, 0 },
   { "DispLED", BOOL, 0 },
   { "LED Color", CHOICE, 5, { "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Pink", "Rainbow" } },
@@ -137,7 +137,7 @@ local options_en = {
   { "UI Lang", CHOICE, 1, { "Auto", "English" } },
   { "Light Enter", VALUE, 850, 0, 1024 },
   { "Light Exit", VALUE, 750, 0, 1024 },
-  { "Light Theme", CHOICE, 1, { "LCD", "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Black", "TRN", "Pink", "F-type" } },
+  { "Light Theme", CHOICE, 12, { "Red", "Orange", "Yellow", "Green", "Blue", "Cyan", "Violet", "Black", "Gray", "TRN", "Pink", "LCD", "Simple-Red", "Simple-Orange", "Simple-Yellow", "Simple-Green", "Simple-Blue", "Simple-Cyan", "Simple-Violet", "Simple-Black", "Simple-Gray", "Simple-TRN", "Simple-Pink", "Simple-LCD" } },
 }
 
 local options = is_tw and options_tw or (is_cn and options_cn or options_en)
@@ -302,8 +302,9 @@ local themes = {
   {   0, 220, 255 }, -- 6: Cyan (水藍)
   { 175,  70, 235 }, -- 7: Violet
   { 128, 128, 128 }, -- 8: Black
-  { 255, 255, 255 }, -- 9: TRN
-  { 255, 105, 180 }, -- 10: Pink
+  { 176, 184, 196 }, -- 9: Gray
+  { 255, 255, 255 }, -- 10: TRN
+  { 255, 105, 180 }, -- 11: Pink
 }
 
 local theme_names_map = {
@@ -315,11 +316,23 @@ local theme_names_map = {
   ["cyan"] = 6, ["水藍"] = 6,
   ["violet"] = 7,
   ["black"] = 8,
-  ["trn"] = 9,
-  ["pink"] = 10,
-  ["lcd"] = 11,
-  ["f-type"] = 12, ["ftype"] = 12,
-  ["japan"] = 12 -- backward compatibility with previously saved text values
+  ["gray"] = 9, ["grey"] = 9,
+  ["trn"] = 10,
+  ["pink"] = 11,
+  ["lcd"] = 12,
+  ["simple-red"] = 13, ["simple red"] = 13,
+  ["simple-orange"] = 14, ["simple orange"] = 14,
+  ["simple-yellow"] = 15, ["simple yellow"] = 15,
+  ["simple-green"] = 16, ["simple green"] = 16,
+  ["simple-blue"] = 17, ["simple blue"] = 17,
+  ["simple-cyan"] = 18, ["simple cyan"] = 18,
+  ["simple-violet"] = 19, ["simple violet"] = 19,
+  ["simple-black"] = 20, ["simple black"] = 20,
+  ["simple-gray"] = 21, ["simple gray"] = 21, ["simple-grey"] = 21, ["simple grey"] = 21,
+  ["simple-trn"] = 22, ["simple trn"] = 22,
+  ["simple-pink"] = 23, ["simple pink"] = 23,
+  ["simple-lcd"] = 24, ["simple lcd"] = 24,
+  ["simple"] = 21, ["simple mode"] = 21
 }
 
 local function parseThemeIndex(val)
@@ -327,6 +340,7 @@ local function parseThemeIndex(val)
 
   if type(val) == "string" then
     local s = string.lower(val)
+    if theme_names_map[s] then return theme_names_map[s] end
     for k, idx in pairs(theme_names_map) do
       if string.find(s, k) then return idx end
     end
@@ -336,7 +350,7 @@ local function parseThemeIndex(val)
 
   if type(val) == "number" then
     local n = math.floor(val)
-    if n >= 1 and n <= 12 then
+    if n >= 1 and n <= 24 then
       return n
     elseif n == 0 then
       return 1
@@ -346,24 +360,17 @@ local function parseThemeIndex(val)
 end
 
 local light_theme_to_theme_idx = {
-  [1] = 11, -- LCD
-  [2] = 1,  -- Red
-  [3] = 2,  -- Orange
-  [4] = 3,  -- Yellow
-  [5] = 4,  -- Green
-  [6] = 5,  -- Blue
-  [7] = 6,  -- Cyan
-  [8] = 7,  -- Violet
-  [9] = 8,  -- Black
-  [10] = 9, -- TRN
-  [11] = 10, -- Pink
-  [12] = 12  -- F-type
+  [1] = 1, [2] = 2, [3] = 3, [4] = 4, [5] = 5, [6] = 6,
+  [7] = 7, [8] = 8, [9] = 9, [10] = 10, [11] = 11, [12] = 12,
+  [13] = 13, [14] = 14, [15] = 15, [16] = 16, [17] = 17, [18] = 18,
+  [19] = 19, [20] = 20, [21] = 21, [22] = 22, [23] = 23, [24] = 24
 }
 
 local function parseLightThemeIndex(val)
-  if val == nil then return 11 end
+  if val == nil then return 12 end
   if type(val) == "string" then
     local s = string.lower(val)
+    if theme_names_map[s] then return theme_names_map[s] end
     for k, idx in pairs(theme_names_map) do
       if string.find(s, k) then return idx end
     end
@@ -374,11 +381,11 @@ local function parseLightThemeIndex(val)
     local n = math.floor(val)
     if light_theme_to_theme_idx[n] then
       return light_theme_to_theme_idx[n]
-    elseif n >= 1 and n <= 12 then
+    elseif n >= 1 and n <= 24 then
       return n
     end
   end
-  return 11
+  return 12
 end
 
 local function applyDynamicTheme(w, arm_on)
@@ -481,34 +488,58 @@ local function applyDynamicTheme(w, arm_on)
     C.panel2 = lcd.RGB(35, 35, 35)
     C.white = lcd.RGB(240, 240, 240)
     C.dim = lcd.RGB(140, 140, 140)
-  elseif t_val == 9 then -- 9: TRN (Transparent White Wireframe)
+  elseif t_val == 9 then -- 9: Gray
+    C.bg = lcd.RGB(42, 45, 50)
+    C.blue = lcd.RGB(176, 184, 196)
+    C.panel = lcd.RGB(58, 62, 69)
+    C.panel2 = lcd.RGB(72, 77, 86)
+    C.white = lcd.RGB(246, 247, 249)
+    C.dim = lcd.RGB(190, 195, 202)
+  elseif t_val == 10 then -- 10: TRN (Transparent White Wireframe)
     C.bg = lcd.RGB(0, 0, 0)
     C.blue = lcd.RGB(255, 255, 255)
     C.panel = lcd.RGB(0, 0, 0)
     C.panel2 = lcd.RGB(0, 0, 0)
     C.white = lcd.RGB(255, 255, 255)
     C.dim = lcd.RGB(200, 200, 200)
-  elseif t_val == 10 then -- 10: Pink (Magenta)
+  elseif t_val == 11 then -- 11: Pink (Magenta)
     C.bg = lcd.RGB(32, 10, 20)
     C.blue = lcd.RGB(255, 105, 180)
     C.panel = lcd.RGB(65, 20, 42)
     C.panel2 = lcd.RGB(90, 28, 58)
     C.white = lcd.RGB(255, 245, 250)
     C.dim = lcd.RGB(255, 175, 215)
-  elseif t_val == 11 then -- 11: LCD (High-Contrast Daylight)
+  elseif t_val == 12 then -- 12: LCD (High-Contrast Daylight)
     C.bg = lcd.RGB(210, 218, 205)
     C.blue = lcd.RGB(20, 25, 20)
     C.panel = lcd.RGB(190, 200, 185)
     C.panel2 = lcd.RGB(175, 185, 170)
     C.white = lcd.RGB(10, 15, 10)
     C.dim = lcd.RGB(50, 60, 50)
-  elseif t_val == 12 then -- 12: F-type (Slate Navy)
-    C.bg = lcd.RGB(35, 45, 58)
-    C.blue = lcd.RGB(50, 185, 245)
-    C.panel = lcd.RGB(48, 62, 78)
-    C.panel2 = lcd.RGB(72, 98, 128)
-    C.white = lcd.RGB(235, 245, 255)
-    C.dim = lcd.RGB(145, 170, 195)
+  elseif (t_val >= 13 and t_val <= 21) or t_val == 23 then -- Simple solid-color variants
+    local simple_base_idx = ({ [13] = 1, [14] = 2, [15] = 3, [16] = 4, [17] = 5,
+      [18] = 6, [19] = 7, [20] = 8, [21] = 9, [23] = 11 })[t_val]
+    local rgb = themes[simple_base_idx] or themes[5]
+    C.bg = lcd.RGB(math.floor(rgb[1] * 0.07), math.floor(rgb[2] * 0.07), math.floor(rgb[3] * 0.07))
+    C.blue = lcd.RGB(rgb[1], rgb[2], rgb[3])
+    C.panel = lcd.RGB(math.floor(rgb[1] * 0.13 + 12), math.floor(rgb[2] * 0.13 + 12), math.floor(rgb[3] * 0.13 + 12))
+    C.panel2 = lcd.RGB(math.floor(rgb[1] * 0.18 + 16), math.floor(rgb[2] * 0.18 + 16), math.floor(rgb[3] * 0.18 + 16))
+    C.white = lcd.RGB(242, 244, 248)
+    C.dim = lcd.RGB(155, 160, 170)
+  elseif t_val == 22 then -- Simple-TRN
+    C.bg = lcd.RGB(0, 0, 0)
+    C.blue = lcd.RGB(255, 255, 255)
+    C.panel = lcd.RGB(0, 0, 0)
+    C.panel2 = lcd.RGB(0, 0, 0)
+    C.white = lcd.RGB(255, 255, 255)
+    C.dim = lcd.RGB(205, 205, 205)
+  elseif t_val == 24 then -- Simple-LCD
+    C.bg = lcd.RGB(210, 218, 205)
+    C.blue = lcd.RGB(20, 25, 20)
+    C.panel = lcd.RGB(190, 200, 185)
+    C.panel2 = lcd.RGB(175, 185, 170)
+    C.white = lcd.RGB(10, 15, 10)
+    C.dim = lcd.RGB(50, 60, 50)
   else
     C.bg = lcd.RGB(7, 22, 72)
     C.blue = lcd.RGB(0, 126, 255)
@@ -697,6 +728,8 @@ local function loadModelImage(sx, sy, viewport_w, viewport_h, logical_max_w, log
   heli_scale = 100
   heli_draw_x = 25
   heli_draw_y = 74
+  heli_draw_w = nil
+  heli_draw_h = nil
 
   local target_path = resolveModelImagePath()
   local bitmap_open_api = nil
@@ -722,6 +755,8 @@ local function loadModelImage(sx, sy, viewport_w, viewport_h, logical_max_w, log
           heli_scale = math.max(1, math.min(100, math.floor(math.min(scale_w, scale_h))))
           local final_w = math.floor(w * (heli_scale / 100))
           local final_h = math.floor(h * (heli_scale / 100))
+          heli_draw_w = final_w
+          heli_draw_h = final_h
 
           local final_logical_w = final_w / sx
           local final_logical_h = final_h / sy
@@ -1019,18 +1054,18 @@ end
 local function drawDashboard(w, data, ctx)
   local theme_opt = getOption(w, "Theme")
   local t_val = w.active_theme_idx or parseThemeIndex(theme_opt)
-  if t_val == 12 then
-    local ftype_mod = loadModule("layout_F-type")
-    if ftype_mod and ftype_mod.draw then
-      local ok, err = pcall(ftype_mod.draw, w, data, ctx)
+  if t_val >= 13 and t_val <= 24 then
+    local simple_mod = loadModule("layout_Simple")
+    if simple_mod and simple_mod.draw then
+      local ok, err = pcall(simple_mod.draw, w, data, ctx)
       if ok then return end
       lcd.drawFilledRectangle(ctx.x, ctx.y, ctx.sw, ctx.sh, ctx.C.bg)
-      lcd.drawText(ctx.X(400), ctx.Y(80), "F-TYPE RENDER CRASH", ctx.CENTER + ctx.f_mid + ctx.C.red)
+      lcd.drawText(ctx.X(400), ctx.Y(80), "SIMPLE RENDER CRASH", ctx.CENTER + ctx.f_mid + ctx.C.red)
       lcd.drawText(ctx.X(400), ctx.Y(140), tostring(err), ctx.CENTER + ctx.f_sml + ctx.C.white)
       return
     else
       lcd.drawFilledRectangle(ctx.x, ctx.y, ctx.sw, ctx.sh, ctx.C.bg)
-      lcd.drawText(ctx.X(400), ctx.Y(80), "F-TYPE MODULE LOAD FAILED", ctx.CENTER + ctx.f_mid + ctx.C.red)
+      lcd.drawText(ctx.X(400), ctx.Y(80), "SIMPLE MODULE LOAD FAILED", ctx.CENTER + ctx.f_mid + ctx.C.red)
       lcd.drawText(ctx.X(400), ctx.Y(140), tostring(w_last_mod_err), ctx.CENTER + ctx.f_sml + ctx.C.white)
       return
     end
@@ -1098,7 +1133,7 @@ local function drawDashboard(w, data, ctx)
     if show_lgt then
       local l_str = (l_val ~= nil) and tostring(l_val) or "---"
       if type(l_val) == "boolean" then l_str = l_val and "ON" or "OFF" end
-      local is_lcd = (w.active_theme_idx == 11)
+      local is_lcd = (w.active_theme_idx == 12)
       local l_col = C.dim
       if is_lcd then
         l_col = C.black
@@ -1866,7 +1901,7 @@ local function create(zone, opts)
   loadModule("voice")
   loadModule("nitro")
   loadModule("turbine")
-  loadModule("layout_F-type")
+  loadModule("layout_Simple")
   return w
 end
 
@@ -1913,9 +1948,10 @@ local function innerRefresh(w, event, touchState)
   w.ui_lang = getUiLang(w)
   local theme_opt = getOption(w, "Theme")
   local t_val = w.active_theme_idx or parseThemeIndex(theme_opt)
-  local is_trn = (t_val == 9)
+  local is_trn = (t_val == 10 or t_val == 22)
   local is_transp = (getOption(w, "Transp BG") == 1 or getOption(w, "Transp BG") == true)
-  if t_val == 11 or t_val == 12 then is_transp = false; is_trn = false end
+  if t_val == 12 or (t_val >= 13 and t_val <= 24) then is_transp = false end
+  if t_val == 12 or ((t_val >= 13 and t_val <= 24) and t_val ~= 22) then is_trn = false end
 
   local f_xxl, f_dbl, f_mid, f_sml, f_0 = XXLSIZE, DBLSIZE, MIDSIZE, SMLSIZE, 0
   if sw < 600 then
@@ -2007,15 +2043,15 @@ local function innerRefresh(w, event, touchState)
         -- Check if an OUTSIDE tap lands on another subpage's trigger area
         local function handleOutsideTap(cur_modal)
           local next_pop = nil
-          if t_val == 12 then
-            if (tx >= X(24) and tx <= X(300) and ty >= Y(180) and ty < Y(245)) or (tx >= X(501) and tx <= X(776) and ty >= Y(194) and ty <= Y(417)) then
-              next_pop = "power_stats"
-            elseif (tx >= X(24) and tx <= X(300) and ty >= Y(245) and ty < Y(290)) or (tx >= X(20) and tx <= X(200) and ty >= Y(430) and ty <= Y(475)) then
-              next_pop = "session_stats"
-            elseif (tx >= X(24) and tx <= X(300) and ty >= Y(290) and ty < Y(378)) or (tx >= X(680) and tx <= X(780) and ty >= Y(10) and ty <= Y(76)) then
-              next_pop = "battery"
-            elseif tx >= X(24) and tx <= X(300) and ty >= Y(378) and ty <= Y(425) then
+          if t_val >= 13 and t_val <= 24 then
+            if ty >= Y(55) and ty <= Y(185) then
               next_pop = "telemetry_info"
+            elseif ty >= Y(440) then
+              next_pop = "session_stats"
+            elseif tx < X(400) and ty > Y(185) then
+              next_pop = "power_stats"
+            elseif tx >= X(400) and ty > Y(185) then
+              next_pop = "battery"
             end
           else
             if tx > X(285) and ty >= Y(65) and ty <= Y(415) then
@@ -2149,13 +2185,13 @@ local function innerRefresh(w, event, touchState)
         local theme_opt = getOption(w, "Theme")
         local t_val = w.active_theme_idx or parseThemeIndex(theme_opt)
         local handled = false
-        if t_val == 12 then
-          local ftype_mod = loadModule("layout_F-type")
-          if ftype_mod and ftype_mod.handleTouch then
-            local ok, res = pcall(ftype_mod.handleTouch, w, tx, ty, { X = X, Y = Y, W = W, H = H, sw = sw, sh = sh, x = x, y = y })
+        if t_val >= 13 and t_val <= 24 then
+          local simple_mod = loadModule("layout_Simple")
+          if simple_mod and simple_mod.handleTouch then
+            local ok, res = pcall(simple_mod.handleTouch, w, tx, ty, { X = X, Y = Y, W = W, H = H, sw = sw, sh = sh, x = x, y = y })
             if ok and res then handled = true end
           end
-          -- F-type layout has independent calibrated touch boundaries; do not fall through to legacy theme areas
+          -- Simple owns its full-screen touch map.
           handled = true
         end
         if not handled then
@@ -2222,10 +2258,9 @@ local function innerRefresh(w, event, touchState)
     end
   end
 
-  -- F-type uses a wider but shorter model card than the standard dashboard.
-  -- Include those bounds so scaling and centering adapt cleanly to every radio.
+  -- Simple uses a wide summary image card; size the bitmap for that frame.
   local model_max_w, model_max_h = 240, 140
-  if t_val == 12 then model_max_w, model_max_h = 256, 106 end
+  if t_val >= 13 and t_val <= 24 then model_max_w, model_max_h = 208, 104 end
   loadModelImage(sx, sy, sw, sh, model_max_w, model_max_h)
 
   -- 3. Context Table for Rendering
@@ -2247,11 +2282,16 @@ local function innerRefresh(w, event, touchState)
   ctx.amps = amps; ctx.volts = volts; ctx.panel = panel
   ctx.getOption = ctx.getOption or function(k) return getOption(w, k) end
   ctx.RIGHT = RIGHT; ctx.CENTER = CENTER; ctx.modelName = telemData.modelName
+  ctx.VERSION = VERSION
   ctx.ui_lang = w.ui_lang
   ctx.T = ctx.T or function(k) return T(w, k) end
   ctx.fleet_stats = w.fleet_stats
   ctx.heli_pic = heli_pic
   ctx.heli_scale = heli_scale
+  ctx.heli_draw_x = heli_draw_x
+  ctx.heli_draw_y = heli_draw_y
+  ctx.heli_draw_w = heli_draw_w
+  ctx.heli_draw_h = heli_draw_h
   ctx.drawHeliBitmap = drawHeliBitmap
   ctx.data = telemData
   w.last_telem = telemData
