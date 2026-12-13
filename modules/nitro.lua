@@ -9,7 +9,13 @@ local function draw(w, ctx)
   local panel = ctx.panel
 
   local function textPhysical(px, py, str, flags, color)
+    if ctx.drawContrastText then
+      ctx.drawContrastText(px, py, str, flags, color,
+        is_trn or is_transp, is_transp and color == C.dim)
+      return
+    end
     if (is_trn or is_transp) and color ~= C.black then
+      lcd.drawText(px + 2, py + 2, str, flags + C.black)
       lcd.drawText(px + 1, py + 1, str, flags + C.black)
     end
     lcd.drawText(px, py, str, flags + color)

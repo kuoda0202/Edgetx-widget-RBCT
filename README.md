@@ -88,8 +88,17 @@
 
 ## 📝 版本更新歷程 (Release Notes)
 
-### v1.10.0 (目前最新版)
+### v 1.10.01 (目前最新版)
+* **標準版頂部配置優化**：飛行計時器由畫面中央移至發射機電池左側，避開遙控器中央的水平調整吊器，降低實機使用時被遮擋的風險。
+* **光感資訊整合**：標準版光感數值移至 RPM 卡片右上角，與 `RPM` 標題同高、沿用 `HEAD SPD` 字型大小並靠右對齊；標準版與 Simple 的繁中 UI 均顯示字庫相容的 `光感值`，標準版文字顏色與 RPM 一致。
+* **Simple 頂部配置優化**：`SAFE / ARMED` 狀態由中央移至 `BANK` 左側，使安全狀態與飛行 Bank 集中顯示並釋放中央吊器區域。
+* **透明背景與文字辨識優化**：`Transp BG` 改用 EdgeTX 原生透明度混色，移除舊式掃描線效果；Simple 彩色 skin 可保留各自主題線色，標準版、Simple、Nitro 與 `NO DATA` 等文字統一強化陰影與前景對比。
+* **返回鍵操作修復**：RTN／EXIT 會優先關閉目前彈窗或 Logbook，再處理失聯警報靜音，修正警報與彈窗同時出現時第一次按鍵看似無效的問題。
+* **版本更新**：主程式與 Simple 本地回退版本碼同步更新為 `v 1.10.01`。
+
+### v1.10.0
 * **功能新增**：新增 Simple 獨立主題版面與完整多色 skin（Red、Orange、Yellow、Green、Blue、Cyan、Violet、Black、Gray、TRN、Pink、LCD），重新配置模型圖片、飛行時間、飛行總計、已消耗量與飛行／電源極值；所有遙測、計次、日誌、警報及彈窗機制維持不變。
+* **介面優化**：`Transp BG` 現在同樣適用於各 Simple 多色 skin；透明背景會保留所選主題的線段與重點色，既有 `Simple-TRN` 則維持白色線框，所有選項與順序完全不變。
 * **曲線與斷電檢視修復**：HEADSPEED & POWER CHART 與飛行日誌改由保存的曲線資料計算 RPM、主電池與 BEC 的動態刻度；飛後拔機子電池仍能顯示峰值、G 力與 BEC 曲線，不再因即時遙測歸零而顯示 `0 RPM` 或固定 9V BEC 軸。
 * **高壓相容性**：主電池與 BEC 軸依每趟有效最高／最低採樣值自動縮放，支援微型機至高壓機型與 6V／8V／12V／更高 BEC，不再使用固定 13V、26V、55V 或 9V 上限。
 * **電池歸屬與斷電資料保護**：`Set Active Battery` 現在會成為實際飛行記錄來源；解鎖後鎖定本趟電池，避免飛行中誤切換。若未上鎖直接斷電，則以飛行中的有效摘要快照結算日誌與 Fleet，避免極值被 0 覆蓋。
@@ -164,7 +173,7 @@
 
 ### v1.0.002
 * **介面自訂**：**新增 `TRN` (全透明) 主題** - 隱藏所有背景底色與邊框線條，自動為文字加上黑色陰影，提供乾淨無框架視覺效果。
-* **介面自訂**：**新增 `Transp BG` (透明背景) 開關** - 隱藏主背景底色露出遙控器桌布，保留各資訊區塊半透明底色。
+* **介面自訂**：**新增 `Transp BG` (透明背景) 開關** - 隱藏主背景底色露出遙控器桌布，並以 EdgeTX 原生混色繪製平滑無條紋的半透明資訊區塊。
 * **介面自訂**：**新增黑色 (Black) 主題** - 新增低調暗黑風格，並將預設主題更改為 `Blue` (藍色)。
 * **功能新增**：**新增 `Rainbow` (流動彩虹) 跑馬燈** - `LED Color` 選單新增 Rainbow 特效，遙控器實體光圈呈現隨時間流動的動態彩虹效果。
 * **功能新增**：**新增動態電量橫條 (Battery Bar)** - 左側面板新增三色動態電量條，>30% 綠色、15%~30% 橘色、<15% 紅色。
@@ -234,7 +243,16 @@ To customize the helicopter picture on the dashboard:
 
 ## 📝 Release Notes & Version History
 
-### v1.10.0 (Current Release)
+### v 1.10.01 (Current Release)
+* **Standard Header Ergonomics**: Moved the flight timer from screen center to immediately left of the transmitter battery, keeping it clear of center-mounted neck-strap balancers.
+* **Light Sensor Integration**: Moved the Standard UI light reading into the RPM card's upper-right corner, level with `RPM`, right-aligned, and sized to match `HEAD SPD`; Standard and Simple Traditional Chinese UIs now use the font-safe label `光感值`, while the Standard label uses the same text color as RPM.
+* **Simple Header Ergonomics**: Moved `SAFE / ARMED` from the center to immediately left of `BANK`, grouping flight state with the active Bank while clearing the center area.
+* **Transparent Rendering and Text Contrast**: `Transp BG` now uses native EdgeTX opacity blending instead of scan lines; colored Simple skins retain their accents, while Standard, Simple, Nitro, and `NO DATA` text receive consistent high-contrast shadow rendering.
+* **Return-Key Behavior Fix**: RTN/EXIT now closes the active popup or Logbook before muting a simultaneous telemetry-loss alarm, fixing the first key press appearing to do nothing.
+* **Version Update**: Updated the main version constant and Simple local fallback to `v 1.10.01`.
+
+### v1.10.0
+* **Simple Color Transparency**: `Transp BG` now works with every colored Simple skin while preserving its selected accent for lines and highlights. The existing white `Simple-TRN` appearance and all option indices remain unchanged.
 * **Chart and Post-Power-Off Viewing Fix**: HEADSPEED & POWER CHART and Logbook now derive RPM, pack-voltage and BEC scales from saved flight samples. After aircraft power is removed, peak values, G-force and the BEC curve remain available instead of falling back to `0 RPM` or a fixed 9V BEC axis.
 * **High-Voltage Compatibility**: Pack and BEC axes scale from each flight's valid measured minimum and maximum, supporting micro to high-voltage models and 6V/8V/12V-or-higher BEC systems without fixed 13V, 26V, 55V or 9V limits.
 * **Battery Assignment and Power-Cut Data Protection**: `Set Active Battery` now selects the actual flight-log source and locks that pack once armed. If aircraft power is removed before disarming, the last valid in-flight summary finalizes Logbook and Fleet data instead of allowing zeroed telemetry to overwrite extrema.
@@ -311,7 +329,7 @@ To customize the helicopter picture on the dashboard:
 
 ### v1.0.002
 * **UI Customization**: **Added `TRN` (Fully Transparent) Theme** - Hides all background panels and borders, automatically adding black drop shadows to text for a clean, frameless visual aesthetic.
-* **UI Customization**: **Added `Transp BG` (Transparent Background) Option** - Hides the main background to reveal radio wallpaper while preserving semi-transparent background on informational blocks.
+* **UI Customization**: **Added `Transp BG` (Transparent Background) Option** - Hides the main background to reveal radio wallpaper while using EdgeTX native blending for smooth, stripe-free translucent information panels.
 * **UI Customization**: **Added Black Theme** - Added stealth Black style; updated default theme to `Blue`.
 * **New Feature**: **Added `Rainbow` Flowing LED Marquee** - Added Rainbow effect to `LED Color` menu, displaying an animated rainbow flow on gimbal stick LED rings.
 * **New Feature**: **Added Dynamic Battery Bar** - Added 3-color dynamic battery percentage bar to left panel (>30% Green, 15%~30% Orange, <15% Red).

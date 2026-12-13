@@ -3,7 +3,7 @@
 -- Model picture order: Rotorflight Craft Name (/modelImage or /IMAGES),
 -- EdgeTX model name (/modelImage or /IMAGES), Model Setup bitmap, then default.png.
 local NAME = "RBCT"
-local VERSION = "v1.10.0"
+local VERSION = "v 1.10.01"
 
 -- Keep this list byte-for-byte compatible with standard telemetry. The order is
 -- deliberately arranged to ensure standard telemetry setup works here.
@@ -1019,14 +1019,28 @@ local function bankText(w)
   return "BANK --"
 end
 
+-- EdgeTX color LCDs accept a 4-bit opacity value (0..15) for filled
+-- rectangles.  A mid-level blend keeps wallpaper visible without the
+-- scan-line artifacts produced by the former alternating-line fallback.
+local TRANSP_BG_OPACITY = 9
+
 local function drawBgRect(x, y, w, h, color, is_transp)
   if is_transp then
-    for i = 0, h - 1, 2 do
-      lcd.drawLine(x, y + i, x + w - 1, y + i, SOLID, C.blue)
-    end
+    lcd.drawFilledRectangle(x, y, w, h, color, TRANSP_BG_OPACITY)
   else
     lcd.drawFilledRectangle(x, y, w, h, color)
   end
+end
+
+local function drawContrastText(x, y, str, flags, color, use_shadow, force_white)
+  local fg = force_white and C.white or color
+  if use_shadow and fg ~= C.black then
+    -- Two offset passes form a strong black edge on both bright and detailed
+    -- wallpapers without obscuring the foreground glyph.
+    lcd.drawText(x + 2, y + 2, str, flags + C.black)
+    lcd.drawText(x + 1, y + 1, str, flags + C.black)
+  end
+  lcd.drawText(x, y, str, flags + fg)
 end
 
 local function panel(x, y, w, h, is_trn, is_transp)
@@ -1078,20 +1092,16 @@ local function drawDashboard(w, data, ctx)
   local now_t = getTime()
 
   local function text(px, py, str, flags, color)
-    if (is_trn or is_transp) and color ~= C.black then
-      lcd.drawText(X(px) + 1, Y(py) + 1, str, flags + C.black)
-    end
-    lcd.drawText(X(px), Y(py), str, flags + color)
+    drawContrastText(X(px), Y(py), str, flags, color,
+      is_trn or is_transp, is_transp and color == C.dim)
   end
 
   -- Draw text whose position is already expressed in physical screen pixels.
   -- This is required when positioning separate mixed-size strings using the
   -- physical widths returned by lcd.sizeText().
   local function textPhysical(px, py, str, flags, color)
-    if (is_trn or is_transp) and color ~= C.black then
-      lcd.drawText(px + 1, py + 1, str, flags + C.black)
-    end
-    lcd.drawText(px, py, str, flags + color)
+    drawContrastText(px, py, str, flags, color,
+      is_trn or is_transp, is_transp and color == C.dim)
   end
 
   -- 1. Full Screen Background & Outer Border
@@ -1125,23 +1135,12 @@ local function drawDashboard(w, data, ctx)
   else
     local m_name = data.modelName ~= "" and data.modelName or "MODEL01"
     text(14, 12, m_name, f_mid, C.white)
-    text(400, 6, data.timer, CENTER + f_dbl, data.timerColor)
 
-    -- Real-time Light Sensor / Switch Indicator (Directly in top-right area, left of TX battery)
-    local l_val = w._last_s_val
-    local show_lgt = (l_val ~= nil) or (w and w.is_mk3)
-    if show_lgt then
-      local l_str = (l_val ~= nil) and tostring(l_val) or "---"
-      if type(l_val) == "boolean" then l_str = l_val and "ON" or "OFF" end
-      local is_lcd = (w.active_theme_idx == 12)
-      local l_col = C.dim
-      if is_lcd then
-        l_col = C.black
-      elseif w._light_active then
-        l_col = C.cyan or C.green
-      end
-      text(615, 18, "LGT: " .. l_str, RIGHT + f_sml, l_col)
-    end
+    -- Keep the timer clear of a transmitter's center-mounted neck-strap
+    -- balancer by anchoring it immediately before the TX battery instead of
+    -- at the physical center of the screen.
+    local timer_right = 625
+    text(timer_right, 6, data.timer, RIGHT + f_dbl, data.timerColor)
 
     -- Transmitter Battery Gauge (Enlarged Capsule with Center Voltage)
     local tx_v = data.txVoltage or 0
@@ -1289,6 +1288,18 @@ local function drawDashboard(w, data, ctx)
   -- 4. Right Top Panel (RPM Card)
   panel(X(295), Y(70), W(495), H(160), is_trn, is_transp)
   text(318, 85, T(w, "rpm_lbl"), f_0, C.white)
+
+  -- Light sensor: right-aligned with the RPM card values and level with the
+  -- RPM heading.  Match HEAD SPD's compact typography to keep it secondary.
+  local l_val = w._last_s_val
+  local show_lgt = (l_val ~= nil) or (w and w.is_mk3)
+  if show_lgt then
+    local l_str = (l_val ~= nil) and tostring(l_val) or "---"
+    if type(l_val) == "boolean" then l_str = l_val and "ON" or "OFF" end
+    local l_label = (cur_lang == "tw") and "光感值" or "LGT"
+    text(770, 85, l_label .. ": " .. l_str, RIGHT + f_sml, C.white)
+  end
+
   text(320, 122, string.format("%.0f", data.hspd), f_xxl, C.white)
   text(770, 124, string.format(T(w, "head_spd_max"), stat(3, "max")), RIGHT + f_sml, C.white)
   if not data.is_nitro_mode and not data.is_turbine_mode and (id[17] or data.tspd > 0 or data.max_tspd > 0) then
@@ -1361,8 +1372,9 @@ local function drawDashboard(w, data, ctx)
   text(357, 436, bankText(w), CENTER + f_0, C.white)
 
   if not data.telemetry then
-    lcd.drawFilledRectangle(X(434), Y(420), W(356), H(50), C.red)
-    lcd.drawText(X(612), Y(429), T(w, "no_data"), CENTER + f_mid + C.white)
+    drawBgRect(X(434), Y(420), W(356), H(50), C.red, is_transp)
+    drawContrastText(X(612), Y(429), T(w, "no_data"), CENTER + f_mid,
+      C.white, is_trn or is_transp, false)
   else
     panel(X(434), Y(420), W(356), H(50), is_trn, is_transp)
     local user_name = getOption(w, "UserName") or ""
@@ -1950,7 +1962,10 @@ local function innerRefresh(w, event, touchState)
   local t_val = w.active_theme_idx or parseThemeIndex(theme_opt)
   local is_trn = (t_val == 10 or t_val == 22)
   local is_transp = (getOption(w, "Transp BG") == 1 or getOption(w, "Transp BG") == true)
-  if t_val == 12 or (t_val >= 13 and t_val <= 24) then is_transp = false end
+  -- LCD variants must retain their solid daylight background.  All other
+  -- Simple colour skins may use Transp BG without changing theme indices;
+  -- layout_Simple keeps the selected skin's accent for its wireframe.
+  if t_val == 12 or t_val == 24 then is_transp = false end
   if t_val == 12 or ((t_val >= 13 and t_val <= 24) and t_val ~= 22) then is_trn = false end
 
   local f_xxl, f_dbl, f_mid, f_sml, f_0 = XXLSIZE, DBLSIZE, MIDSIZE, SMLSIZE, 0
@@ -1997,15 +2012,18 @@ local function innerRefresh(w, event, touchState)
   if event == EVT_VIRTUAL_ENTER then
     w.show_logbook = not w.show_logbook
     if w.show_logbook then w.logbook_tab = 1 end
-  elseif event == EVT_VIRTUAL_EXIT then
-    if w.power_lost_triggered and not w.power_lost_muted then
-      w.power_lost_muted = true
-    elseif w.active_popup then
+  elseif event == EVT_VIRTUAL_EXIT or (EVT_EXIT_BREAK ~= nil and event == EVT_EXIT_BREAK) then
+    -- A visible modal must consume RTN first.  When telemetry is lost the
+    -- power-loss alarm can be active at the same time; muting it before
+    -- checking active_popup made the first RTN press appear to do nothing.
+    if w.active_popup then
       w.active_popup = nil
       w.popup_close_t = now_t
       w.wait_release = false
     elseif w.show_logbook then
       w.show_logbook = false
+    elseif w.power_lost_triggered and not w.power_lost_muted then
+      w.power_lost_muted = true
     elseif lcd.exitFullScreen then
       lcd.exitFullScreen()
       return true
@@ -2267,10 +2285,8 @@ local function innerRefresh(w, event, touchState)
   local is_modal_active = (w.show_logbook or w.active_popup ~= nil)
 
   local function text(px, py, str, flags, color)
-    if (is_trn or is_transp) and color ~= C.black then
-      lcd.drawText(X(px) + 2, Y(py) + 2, str, flags + C.black)
-    end
-    lcd.drawText(X(px), Y(py), str, flags + color)
+    drawContrastText(X(px), Y(py), str, flags, color,
+      is_trn or is_transp, is_transp and color == C.dim)
   end
 
   local ctx = w.render_ctx or {}
@@ -2293,6 +2309,7 @@ local function innerRefresh(w, event, touchState)
   ctx.heli_draw_w = heli_draw_w
   ctx.heli_draw_h = heli_draw_h
   ctx.drawHeliBitmap = drawHeliBitmap
+  ctx.drawContrastText = drawContrastText
   ctx.data = telemData
   w.last_telem = telemData
   w.render_ctx = ctx

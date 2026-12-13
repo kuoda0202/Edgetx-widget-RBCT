@@ -89,7 +89,10 @@ local function draw(w, data, ctx)
   local sw = ctx.sw or 800
   local is_small = sw < 600
   local p = PALETTES[(w and w.active_theme_idx) or 21] or PALETTES.graphite
-  local is_trn = (p.transparent == true)
+  -- Simple-TRN remains the legacy white wireframe.  For every coloured
+  -- Simple skin, Transp BG hides fills while preserving that skin's accent
+  -- as the line colour (e.g. Simple-Red -> red transparent wireframe).
+  local is_trn = (p.transparent == true) or (ctx.is_transp == true)
 
   local C_BG = color(lcd, p.bg)
   local C_PANEL = color(lcd, p.panel)
@@ -105,8 +108,12 @@ local function draw(w, data, ctx)
 
   local function text(px, py, str, flags, col)
     local dx, dy = X(px), Y(py)
-    if is_trn then lcd.drawText(dx + 1, dy + 1, str, flags + C_SHADOW) end
-    lcd.drawText(dx, dy, str, flags + col)
+    local fg = (is_trn and col == C_DIM) and C_TEXT or col
+    if is_trn then
+      lcd.drawText(dx + 2, dy + 2, str, flags + C_SHADOW)
+      lcd.drawText(dx + 1, dy + 1, str, flags + C_SHADOW)
+    end
+    lcd.drawText(dx, dy, str, flags + fg)
   end
 
   local lang = (w and w.ui_lang) or ctx.ui_lang or "en"
@@ -172,11 +179,12 @@ local function draw(w, data, ctx)
 
   if not is_trn then lcd.drawFilledRectangle(ctx.x, ctx.y, ctx.sw, ctx.sh, C_BG) end
 
-  -- Header: Simple skin identity, model name, light sensor and TX battery.
+  -- Header: keep the model at left and group flight status immediately before
+  -- the right-aligned bank indicator, leaving the physical center unobstructed.
   local status_font = (is_small and f_0 or f_mid) + f_bold
   local status_y = is_small and 14 or 8
   text(22, status_y, model_name, status_font, C_ACCENT)
-  text(400, status_y, status_text, CENTER + status_font, status_col)
+  text(625, status_y, status_text, RIGHT + status_font, status_col)
 
   local light_val = data.light_val
   local show_light = (light_val ~= nil) or data.is_mk3
@@ -184,7 +192,8 @@ local function draw(w, data, ctx)
     local light_str = (light_val ~= nil) and tostring(light_val) or "---"
     if type(light_val) == "boolean" then light_str = light_val and "ON" or "OFF" end
     local light_x = (data.is_nitro_mode or data.is_turbine_mode) and 250 or 378
-    text(light_x, 207, "LGT: " .. light_str, RIGHT + f_sml, data.light_active and C_ACCENT or C_DIM)
+    local light_label = tr("LGT", "光感值", "LGT")
+    text(light_x, 207, light_label .. ": " .. light_str, RIGHT + f_sml, data.light_active and C_ACCENT or C_DIM)
   end
 
   local tx_v = tonumber(data.txVoltage) or 0
@@ -221,7 +230,7 @@ local function draw(w, data, ctx)
   end
   text(252, 78, string.format("BAT %d", bat_idx), bold_font, C_DIM)
   text(252, 104, bat_cycles, bold_font, C_TEXT)
-  text(252, 130, ctx.VERSION or "v1.10.0", bold_font, C_DIM)
+  text(252, 130, ctx.VERSION or "v 1.10.01", bold_font, C_DIM)
 
   -- Three high-priority flight facts.
   local top_x = { 420, 570, 720 }
@@ -361,12 +370,9 @@ local function draw(w, data, ctx)
 
   local left_text = tr("TODAY", "本日", "本日") .. ": " .. tostring((w and w.flight_count) or 0)
   local clock_text = data.timeStr or "--:--"
-  lcd.drawText(X(30) + 1, Y(448) + 1, left_text, f_sml + C_SHADOW)
-  lcd.drawText(X(30), Y(448), left_text, f_sml + C_TEXT)
-  lcd.drawText(X(400) + 1, Y(448) + 1, pct_text, CENTER + f_sml + C_SHADOW)
-  lcd.drawText(X(400), Y(448), pct_text, CENTER + f_sml + C_TEXT)
-  lcd.drawText(X(770) + 1, Y(448) + 1, clock_text, RIGHT + f_sml + C_SHADOW)
-  lcd.drawText(X(770), Y(448), clock_text, RIGHT + f_sml + C_TEXT)
+  text(30, 448, left_text, f_sml, C_TEXT)
+  text(400, 448, pct_text, CENTER + f_sml, C_TEXT)
+  text(770, 448, clock_text, RIGHT + f_sml, C_TEXT)
 
   -- Battery-connected banner. Simple layouts return before main.lua's
   -- standard dashboard banner renderer, so mirror it locally. The existing

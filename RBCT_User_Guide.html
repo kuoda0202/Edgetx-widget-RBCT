@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RBCT v1.10.0 Official Help System / 官方 Help 系統</title>
+  <title>RBCT v 1.10.01 Official Help System / 官方 Help 系統</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -613,7 +613,7 @@
         <div class="lang-zh" style="font-size: 0.8rem; color: var(--text-dim);">EdgeTX / Rotorflight 官方完整 Help 說明系統</div>
         <div class="lang-en" style="font-size: 0.8rem; color: var(--text-dim);">EdgeTX / Rotorflight Official Help System</div>
       </div>
-      <span class="version-badge">v1.10.0 Official Help</span>
+      <span class="version-badge">v 1.10.01 Official Help</span>
     </div>
     
     <div class="header-actions">
@@ -809,8 +809,8 @@
             </div>
             <img src="doc_images/Standard%20UI.jpg" data-src-tw="doc_images/Standard%20UI_tw.jpg" data-src-cn="doc_images/Standard%20UI_cn.jpg" data-src-en="doc_images/Standard%20UI.jpg" alt="Standard UI" class="lang-dynamic-img" style="width: 100%; border-radius: 6px; border: 1px solid var(--border-color); display: block; margin-bottom: 0.5rem;">
             <div class="card-desc">
-              <span class="lang-zh">經典深色航太 HUD 介面，支援即時 Vbat、Amps (300A+)、mAh、ESC 溫度、單芯電壓與動態彩色電量條。</span>
-              <span class="lang-en">Classic dark HUD layout with real-time Vbat, Amps, mAh, ESC temp, and dynamic battery bar.</span>
+              <span class="lang-zh">經典深色航太 HUD 介面；計時器位於發射機電池左側，RPM 卡片右上角整合繁中「光感值」，並支援即時 Vbat、Amps、mAh、ESC 溫度與動態電量條。</span>
+              <span class="lang-en">Classic dark HUD with the timer beside the transmitter battery and the light reading integrated into the RPM card, plus real-time Vbat, Amps, mAh, ESC temperature, and battery bar.</span>
             </div>
           </div>
 
@@ -821,8 +821,8 @@
             </div>
             <img src="doc_images/Simple%20UI.png" alt="Simple UI" style="width: 100%; border-radius: 6px; border: 1px solid var(--border-color); display: block; margin-bottom: 0.5rem;">
             <div class="card-desc">
-              <span class="lang-zh">v1.10.0 全新獨立 Simple 版面，整合大尺寸愛機縮圖、左右平衡 50/50 旋翼與動力雙欄數據，高對比直覺易讀。</span>
-              <span class="lang-en">v1.10.0 dedicated Simple layout with large craft thumbnail, balanced 50/50 dual columns for rotor and powertrain telemetry.</span>
+              <span class="lang-zh">獨立 Simple 版面整合大尺寸愛機縮圖與 50/50 旋翼／動力雙欄數據；<code>SAFE / ARMED</code> 位於 <code>BANK</code> 左側，中央區域保持淨空。</span>
+              <span class="lang-en">Dedicated Simple layout with a large craft thumbnail and balanced rotor/power columns; <code>SAFE / ARMED</code> now sits beside <code>BANK</code>, leaving the center clear.</span>
             </div>
           </div>
 
@@ -1259,11 +1259,11 @@
             <div class="card-desc">
               <span class="lang-zh">
                 • <strong>SC↓ 下撥一鍵叫出總表</strong>：列出 BAT 1 ~ BAT 6 的健康度矩陣，當前選定之電池整列以 <strong>綠色高亮框</strong> 醒目標示。<br>
-                • <strong>動態水印回饋</strong>：左下角版本水印自動擴充顯示當前選定的電池編號（如 <code>v1.10.0 | BAT 1</code>）。
+                • <strong>動態水印回饋</strong>：左下角版本水印自動擴充顯示當前選定的電池編號（如 <code>v 1.10.01 | BAT 1</code>）。
               </span>
               <span class="lang-en">
                 • <strong>SC↓ Fleet Table</strong>: Displays fleet matrix; active battery row is highlighted in green.<br>
-                • <strong>Dynamic Watermark</strong>: Lower-left watermark updates to show active battery (e.g. <code>v1.10.0 | BAT 1</code>).
+                • <strong>Dynamic Watermark</strong>: Lower-left watermark updates to show active battery (e.g. <code>v 1.10.01 | BAT 1</code>).
               </span>
             </div>
           </div>
@@ -2191,8 +2191,8 @@ save</pre>
               <td><code>Timer</code></td>
               <td style="text-align: center;"><code>VALUE</code></td>
               <td>
-                <span class="lang-zh">頂部中央對應之 Timer 編號（1 ~ 3）。</span>
-                <span class="lang-en">Select transmitter timer (Timer 1 ~ 3) displayed at top center.</span>
+                <span class="lang-zh">選擇顯示於頂部發射機電池左側的 Timer 編號（1 ~ 3）。</span>
+                <span class="lang-en">Select transmitter Timer 1 ~ 3, displayed immediately left of the transmitter battery.</span>
               </td>
             </tr>
             <tr>
@@ -3159,8 +3159,8 @@ save</pre>
           <span class="lang-en">📊 3. Battery Fleet Manager Table & Watermark</span>
         </div>
 
-        <p class="lang-zh">將 <code>Logbook Sw</code> 指派開關下撥 (SC↓)，即可叫出總表。表格採用<strong>隔行斑馬紋色塊背景 (Zebra Striping)</strong>，當前選定之電池整列以 **面板高亮色塊 (<code>C.panel2</code>) + 藍色框線 (<code>C.blue</code>) + 綠色字體** 強調；左下角電池代號同步顯示 <code>v1.10.0 | BAT 1</code>。</p>
-        <p class="lang-en">Set <code>Logbook Sw</code> to DOWN (SC↓) to view the fleet table. The table features <strong>alternating zebra striping (<code>C.panel</code>)</strong>, with the active battery row highlighted with <strong>panel color (<code>C.panel2</code>), blue border box (<code>C.blue</code>), and green text</strong> with watermark <code>v1.10.0 | BAT 1</code>.</p>
+        <p class="lang-zh">將 <code>Logbook Sw</code> 指派開關下撥 (SC↓)，即可叫出總表。表格採用<strong>隔行斑馬紋色塊背景 (Zebra Striping)</strong>，當前選定之電池整列以 **面板高亮色塊 (<code>C.panel2</code>) + 藍色框線 (<code>C.blue</code>) + 綠色字體** 強調；左下角電池代號同步顯示 <code>v 1.10.01 | BAT 1</code>。</p>
+        <p class="lang-en">Set <code>Logbook Sw</code> to DOWN (SC↓) to view the fleet table. The table features <strong>alternating zebra striping (<code>C.panel</code>)</strong>, with the active battery row highlighted with <strong>panel color (<code>C.panel2</code>), blue border box (<code>C.blue</code>), and green text</strong> with watermark <code>v 1.10.01 | BAT 1</code>.</p>
 
         <div class="card" style="padding: 1.2rem; margin-bottom: 1.5rem;">
           <div class="card-title">
@@ -3720,10 +3720,58 @@ save</pre>
           <span class="lang-en">📜 14. Version Release History & Changelog</span>
         </h2>
 
-        <!-- v1.10.0 -->
+        <!-- v 1.10.01 -->
         <div class="topic-sub-title">
-          <span class="lang-zh">🚀 v1.10.0 (目前最新版)</span>
-          <span class="lang-en">🚀 v1.10.0 (Current Release)</span>
+          <span class="lang-zh">🚀 v 1.10.01 (目前最新版)</span>
+          <span class="lang-en">🚀 v 1.10.01 (Current Release)</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span class="lang-zh">⏱️ 標準版頂部資訊重新配置</span>
+              <span class="lang-en">⏱️ Standard Header Information Repositioning</span>
+            </div>
+            <div class="card-desc">
+              <span class="lang-zh"><strong>【介面優化】</strong>飛行計時器由畫面中央移至發射機電池左側，避開遙控器中央水平調整吊器。光感數值則移入 RPM 卡片右上角，與 <code>RPM</code> 標題同高、沿用 <code>HEAD SPD</code> 字型大小並靠右對齊；繁中顯示字庫相容的「光感值」，文字顏色與 RPM 一致。</span>
+              <span class="lang-en"><strong>[UI Optimization]</strong> The flight timer moved from screen center to immediately left of the transmitter battery, keeping it clear of center-mounted neck-strap balancers. The light reading moved to the RPM card's upper-right corner, level with <code>RPM</code>, right-aligned, and sized to match <code>HEAD SPD</code>.</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">
+              <span class="lang-zh">🛡️ Simple 安全狀態與 BANK 分組</span>
+              <span class="lang-en">🛡️ Simple Safety Status and BANK Grouping</span>
+            </div>
+            <div class="card-desc">
+              <span class="lang-zh"><strong>【介面優化】</strong>Simple 版面的 <code>SAFE / ARMED</code> 狀態由頂部中央移至 <code>BANK</code> 左側，讓安全狀態與飛行 Bank 集中顯示，同時釋放中央吊器區域；Simple 繁中光感標籤亦同步顯示「光感值」。主程式與 Simple 回退版本碼更新為 <code>v 1.10.01</code>。</span>
+              <span class="lang-en"><strong>[UI Optimization]</strong> Simple's <code>SAFE / ARMED</code> state moved from the top center to immediately left of <code>BANK</code>, grouping related flight-state information while clearing the center area; its Traditional Chinese light label now reads <code>光感值</code>. The main and Simple fallback version strings are now <code>v 1.10.01</code>.</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">
+              <span class="lang-zh">🎨 透明背景與高對比文字重構</span>
+              <span class="lang-en">🎨 Transparent Background and Text Contrast Refinement</span>
+            </div>
+            <div class="card-desc">
+              <span class="lang-zh"><strong>【視覺優化】</strong><code>Transp BG</code> 改用 EdgeTX 原生透明度混色，移除舊式掃描線；各 Simple 彩色 skin 在透明模式下保留主題線色。標準版、Simple、Nitro 與 <code>NO DATA</code> 等文字同步套用一致的高對比陰影，提高桌布背景上的辨識度。</span>
+              <span class="lang-en"><strong>[Visual Optimization]</strong> <code>Transp BG</code> now uses native EdgeTX opacity blending instead of scan lines, while colored Simple skins retain their accents. Standard, Simple, Nitro, and <code>NO DATA</code> text share consistent high-contrast shadow rendering over wallpapers.</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">
+              <span class="lang-zh">↩️ RTN／EXIT 關閉順序修復</span>
+              <span class="lang-en">↩️ RTN/EXIT Close-Order Fix</span>
+            </div>
+            <div class="card-desc">
+              <span class="lang-zh"><strong>【操作修復】</strong>RTN／EXIT 現在會優先關閉目前彈窗或 Logbook，再處理失聯警報靜音；修正失聯警報與彈窗同時出現時，第一次按鍵看似沒有作用的問題。</span>
+              <span class="lang-en"><strong>[Interaction Fix]</strong> RTN/EXIT now closes the active popup or Logbook before muting a simultaneous telemetry-loss alarm, fixing the first key press appearing to do nothing.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- v1.10.0 -->
+        <div class="topic-sub-title" style="margin-top: 2rem;">
+          <span class="lang-zh">🚀 v1.10.0</span>
+          <span class="lang-en">🚀 v1.10.0</span>
         </div>
         <div class="grid-2">
           <div class="card">
