@@ -7,46 +7,43 @@
 > ⚠️ **Disclaimer**: You are using this widget and information at your own risk. This telemetry widget is for reference only; pilots are solely responsible for flight safety and operation.
 
 ### Standard UI (預設標準介面)
-![Standard UI](doc_images/Standard%20UI.jpg?v=1.0.8)
+![Standard UI](doc_images/Standard%20UI.jpg?v=1.10.01)
 
 ### Simple UI (簡易極簡介面)
-![Simple UI](doc_images/Simple%20UI.png?v=1.10.0)
+![Simple UI](doc_images/Simple%20UI.png?v=1.10.01)
 
 ### Clean UI (半透背景模式)
-![Clean UI](doc_images/Clean%20UI.jpg?v=1.0.8)
+![Clean UI](doc_images/Clean%20UI.jpg?v=1.10.01)
 
 ### Transparent UI (TRN 全透無框模式)
-![Transparent UI](doc_images/Transparent%20UI.jpg?v=1.0.8)
+![Transparent UI](doc_images/Transparent%20UI.jpg?v=1.10.01)
 
 ### Nitro UI (燃油引擎專屬模式)
-![Nitro UI](doc_images/Nitro%20UI.jpg?v=1.0.8)
+![Nitro UI](doc_images/Nitro%20UI.jpg?v=1.10.01)
 
 ### Turbine UI (渦輪噴射專屬模式)
-![Turbine UI](doc_images/Turbine%20UI.jpg?v=1.0.8)
+![Turbine UI](doc_images/Turbine%20UI.jpg?v=1.10.01)
 
 ### Battery Fleet Manager UI (機隊電池管理總表)
-![Battery Fleet Manager UI](doc_images/Battery%20UI.jpg?v=1.0.8)
+![Battery Fleet Manager UI](doc_images/Battery%20UI.jpg?v=1.10.01)
 
 ### Battery Profile & Manager UI (單包電池專屬管理彈窗)
-![Battery Profile UI](doc_images/Battery%20life%20UI.jpg?v=1.0.9)
+![Battery Profile UI](doc_images/Battery%20life%20UI.jpg?v=1.10.01)
 
 ### Logbook & Chart UI (飛行日誌與曲線圖表)
-![Logbook UI](doc_images/Logbook%20UI.jpg?v=1.0.8)
+![Logbook UI](doc_images/Logbook%20UI.jpg?v=1.10.01)
 
 ### Multilingual Widget Settings Menu (小工具設定選單)
 ![Menu UI](doc_images/Menu%20UI.jpg?v=1.0.8)
 
 ### Multilingual UI (多語系主畫面)
-![Menu UI](doc_images/Standard%20UI_tw.jpg?v=1.0.8)
+![Traditional Chinese UI](doc_images/Standard%20UI_tw.jpg?v=1.10.01)
 
 ### Flight session stats UI (觸控子畫面)
-![Menu UI](doc_images/Flight%20session%20stats.png?v=1.0.8)
-
-### Battery Health (觸控子畫面)
-![Menu UI](doc_images/Battery%20Health.png?v=1.0.8)
+![Flight Session Stats UI](doc_images/Flight%20session%20stats.png?v=1.10.01)
 
 ### Headspeed (觸控子畫面)
-![Menu UI](doc_images/Headspeed.png?v=1.0.8)
+![Headspeed UI](doc_images/Headspeed.png?v=1.10.01)
 
 (English below)
 
